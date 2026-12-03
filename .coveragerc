@@ -1,0 +1,5 @@
+[run]
+source = books
+omit =
+    */migrations/*
+    */tests.py

@@ -1,0 +1,11 @@
+{% extends "books/base.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<h1>{{ heading }}</h1>
+<form method="post" novalidate>
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Сохранить</button>
+</form>
+<p><a href="{% url 'book_list' %}">К списку</a></p>
+{% endblock %}

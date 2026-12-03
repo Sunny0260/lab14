@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Книги{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 1rem; color: #1a1a1a; }
+    header { display: flex; gap: 1rem; align-items: center; padding-bottom: .75rem; border-bottom: 1px solid #ccc; margin-bottom: 1rem; }
+    a { color: #0b5cad; }
+    li { margin: .4rem 0; }
+    nav[aria-label] { display: flex; gap: 1rem; margin-top: 1rem; }
+    .errorlist { color: #b00020; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="{% url 'book_list' %}">Книги</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'book_create' %}">Добавить</a>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Выйти ({{ user.username }})</button>
+      </form>
+    {% else %}
+      <a href="{% url 'login' %}">Войти</a>
+    {% endif %}
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{% extends "books/base.html" %}
+{% block content %}
+<h1>Книги</h1>
+
+<form method="get" action="{% url 'book_list' %}">
+  <input type="search" name="q" value="{{ q }}" placeholder="Поиск по названию" aria-label="Поиск по названию">
+  <button type="submit">Найти</button>
+</form>
+
+{% if page_obj.object_list %}
+  <ul>
+    {% for book in page_obj %}
+      <li>
+        {{ book.title }} — {{ book.author }}, {{ book.price }}
+        {% if book.owner_id == user.id %}
+          <a href="{% url 'book_edit' book.pk %}">Изменить</a>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>Ничего не найдено.</p>
+{% endif %}
+
+{% if page_obj.has_other_pages %}
+  <nav aria-label="Страницы">
+    {% if page_obj.has_previous %}
+      <a href="?q={{ q|urlencode }}&amp;page={{ page_obj.previous_page_number }}">Назад</a>
+    {% endif %}
+    <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+      <a href="?q={{ q|urlencode }}&amp;page={{ page_obj.next_page_number }}">Вперёд</a>
+    {% endif %}
+  </nav>
+{% endif %}
+{% endblock %}
